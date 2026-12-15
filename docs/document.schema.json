@@ -3750,12 +3750,48 @@
       ],
       "properties": {
         "append": {
-          "$ref": "#/$defs/block_images",
-          "description": "Add to whatever content survived -- the variant, or the document's own data. Must be an images block, and must match the kind that actually resolved here; to switch kinds, use replace."
+          "description": "Add to whatever content survived -- the variant, or the document's own data. Must be an images or prose block, and must match the kind that actually resolved here; to switch kinds, use replace.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/block_images"
+            },
+            {
+              "description": "Shorthand for a single paragraph.",
+              "type": "string"
+            },
+            {
+              "description": "Shorthand for one paragraph per entry.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "$ref": "#/$defs/block_prose"
+            }
+          ]
         },
         "replace": {
-          "$ref": "#/$defs/block_images",
-          "description": "Discard the resolved content entirely and use this instead. Must be an images block, matching a kind the subsection declares."
+          "description": "Discard the resolved content entirely and use this instead. Must be an images or prose block, matching a kind the subsection declares.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/block_images"
+            },
+            {
+              "description": "Shorthand for a single paragraph.",
+              "type": "string"
+            },
+            {
+              "description": "Shorthand for one paragraph per entry.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "$ref": "#/$defs/block_prose"
+            }
+          ]
         },
         "variant": {
           "description": "Pick a different variant for this subsection than the preset or hazard-code derivation chose.",
